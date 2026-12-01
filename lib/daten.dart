@@ -7,7 +7,7 @@ import 'termin.dart';
 
 /// Gemeinsamer Stand der App: Termine, gewaehlte STWEGs, Einstellungen.
 /// Jedes Laden gleicht auch die Erinnerungen ab (geplant im System; auf
-/// geteilten Telefonen nie – das regelt die Basis).
+/// geteilten Telefonen ebenso; beim Personenwechsel raeumt die Basis weg).
 class TermineDaten extends ChangeNotifier {
   TermineDaten(this.sitzung, {this._einstellungen});
 

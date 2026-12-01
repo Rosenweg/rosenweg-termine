@@ -24,10 +24,7 @@ class ErinnerungenSeite extends StatelessWidget {
             child: ListView(
               padding: const EdgeInsets.all(16),
               children: [
-                if (daten.geteilt)
-                  const Hinweis('Auf geteilten Telefonen erinnert die App nicht – die Person am Telefon wechselt. '
-                      'Übernimm Termine in deinen Kalender; der erinnert dich auf deinen eigenen Geräten.')
-                else ...[
+                ...[
                   Abschnitt(
                     titel: 'Erinnerung vor Terminen',
                     symbol: Icons.notifications_outlined,
