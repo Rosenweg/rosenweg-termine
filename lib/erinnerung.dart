@@ -134,7 +134,7 @@ List<Erinnerung> erinnerungenFuer(Iterable<Termin> termine, TermineEinstellungen
 /// Laedt die Termine und gleicht die Erinnerungen ab; meldet neue Termine
 /// (seit dem letzten Mal, beim ersten Mal still). Im Hintergrund
 /// (Android WorkManager, iOS) und am Computer alle 15 Minuten, solange die
-/// App laeuft. Nie auf geteilten Telefonen (Basis).
+/// App laeuft. Auch auf geteilten Telefonen (Basis ab 0.9.1).
 Future<void> termineAbfrage(HintergrundKontext k) async {
   final e = await TermineEinstellungen.laden();
   final stand = await TermineApi(k.sitzung.api).laden(stwegs: e.stwegs);

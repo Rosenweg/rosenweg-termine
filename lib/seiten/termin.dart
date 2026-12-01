@@ -187,10 +187,6 @@ class _Erinnerung extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    if (daten.geteilt) {
-      return const Hinweis('Auf geteilten Telefonen erinnert die App nicht (die Person am Telefon wechselt). '
-          'Übernimm den Termin in deinen Kalender.');
-    }
     final e = daten.einstellungenJetzt;
     if (e == null) return const SizedBox.shrink();
     if (termin.vorbei(DateTime.now())) return const SizedBox.shrink();

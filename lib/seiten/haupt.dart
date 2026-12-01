@@ -55,7 +55,6 @@ class _HauptState extends State<Haupt> {
       _abo = Benachrichtigung.angetippt.listen(_ziel);
       final z = await Benachrichtigung.startZiel();
       if (z != null) _ziel(z);
-      if (widget.sitzung.geteiltesTelefon) return;
       await widget.hintergrund?.call();
       final e = await daten.einstellungen();
       if (e.vorlauf.dauer != null || e.neueMelden) await Benachrichtigung.erlaubnisFragen();

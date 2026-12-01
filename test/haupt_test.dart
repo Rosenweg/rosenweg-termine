@@ -183,12 +183,13 @@ void main() {
     expect(TermineEinstellungen.attrappe!['vorlauf'], 'aus');
   });
 
-  testWidgets('Geteiltes Telefon: keine Erinnerungen, Hinweis', (t) async {
+  testWidgets('Geteiltes Telefon: Erinnerungen wie sonst (Basis ab 0.9.1)', (t) async {
     await zeigen(t, geteilt: true);
-    expect(Benachrichtigung.attrappe!.where((x) => x.wann != null), isEmpty);
+    expect(Benachrichtigung.attrappe!.where((x) => x.wann != null), isNotEmpty);
     await t.tap(find.text('Erinnerungen').last);
     await t.pumpAndSettle();
-    expect(find.textContaining('Auf geteilten Telefonen erinnert die App nicht'), findsOneWidget);
+    expect(find.textContaining('Auf geteilten Telefonen erinnert die App nicht'), findsNothing);
+    expect(find.text('Erinnerung vor Terminen'), findsOneWidget);
     expect(find.text('Alle in Kalender übernehmen'), findsOneWidget);
   });
 

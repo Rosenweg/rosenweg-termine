@@ -40,8 +40,9 @@ ganztägige Termine um 8 Uhr), ob sie neue Termine meldet, und „Alle in Kalend
 übernehmen“ für alle kommenden Termine auf einmal. Nochmals übernehmen
 aktualisiert die Termine, statt sie zu verdoppeln.
 
-Auf den **geteilten Telefonen** erinnert die App nicht (die Person am Telefon
-wechselt) – Termine dort in den eigenen Kalender übernehmen.
+Auch auf den **geteilten Telefonen** erinnert die App (ab Basis 0.9.1). Wechselt
+die Person am Telefon, werden die geplanten Erinnerungen und Meldungen der
+vorherigen Person entfernt.
 
 ### Termine eintragen
 
