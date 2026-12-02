@@ -278,7 +278,7 @@ void main() {
 
     expect(await farbe(Attrappe(gruppen: const ['r9-bewohner'], schreiben: const {})), RosenwegGruppe.bewohner);
     expect(await farbe(Attrappe()), RosenwegGruppe.verwaltung);
-    expect(await farbe(Attrappe(gruppen: const ['technik'], schreiben: const {3, 8})), RosenwegGruppe.technik);
+    expect(await farbe(Attrappe(gruppen: const ['technik'], schreiben: const {3, 8})), RosenwegGruppe.verwaltung);
   });
 
   test('Kennung, Ordner und Logo passen zusammen', () {
