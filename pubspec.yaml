@@ -41,5 +41,3 @@ flutter:
     # Farben nach der Person (FarbLogo): Ausschuss/Verwaltung, Technik/Praesident
     - assets/logo/rosenweg-termine-verwaltung-512.png
     - assets/logo/rosenweg-termine-verwaltung-klein.png
-    - assets/logo/rosenweg-termine-technik-512.png
-    - assets/logo/rosenweg-termine-technik-klein.png

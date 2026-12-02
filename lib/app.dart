@@ -19,8 +19,8 @@ const appAngaben = RosenwegApp(
   gruppe: RosenwegGruppe.bewohner,
   // Farbe nach dem, was die App freischaltet (rosenweg_basis docs/gruppenfarbe.md):
   // rot alle, blau wer Termine schreiben darf (Recht stweg-termine: Ausschuss und
-  // Verwaltung ihrer STWEG), gruen Technik und Praesident
-  farbGruppen: {RosenwegGruppe.verwaltung, RosenwegGruppe.technik},
+  // Verwaltung ihrer STWEG), blau auch Technik und Praesident
+  farbGruppen: {RosenwegGruppe.verwaltung},
   farbRechte: {'stweg-termine'},
 );
 

@@ -14,7 +14,7 @@ BASIS="${1:-../rosenweg-basis}"
 GRUPPE=bewohner
 # weitere Farben je nach freigeschalteter Funktion (docs/gruppenfarbe.md der Basis):
 # blau = Ausschuss/Verwaltung (duerfen Termine schreiben), gruen = Technik/Praesident
-FARBEN="verwaltung technik"
+FARBEN="verwaltung"
 FARBEN="$FARBEN" sh "$BASIS/werkzeug/logo/app-symbole.sh" . rosenweg-termine "Rosenweg Termine" assets/logo/zeichen/termine.svg "$GRUPPE"
 # shellcheck disable=SC2086
 python3 "$BASIS/werkzeug/logo/farben-einbauen.py" . --standard "$GRUPPE" --farben $FARBEN
