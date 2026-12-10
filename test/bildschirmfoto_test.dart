@@ -72,7 +72,9 @@ void main() {
     await t.pumpAndSettle();
     await foto(t, 'rosenweg-termine-termin.png');
     await zeigen(t, const Size(412, 860));
-    await t.tap(find.text('Erinnerungen').last);
+    await t.tap(find.byTooltip('Konto'));
+    await t.pumpAndSettle();
+    await t.tap(find.byKey(const Key('konto-einstellungen')));
     await t.pumpAndSettle();
     await foto(t, 'rosenweg-termine-erinnerungen.png');
     await zeigen(t, const Size(412, 860));

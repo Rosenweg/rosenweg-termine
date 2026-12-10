@@ -51,7 +51,7 @@ Schreiben: Technik/Präsident oder Recht `stweg-termine` schreiben und Ausschuss
   liegen in `termine-einstellungen.json` im App-Ordner – eine eigene Datei, weil
   die Abfrage im Hintergrund in einem eigenen Isolate liest.
 - **Geteilte Telefone:** keine Erinnerungen, keine Abfrage (Basis).
-- Abmelden entfernt die geplanten Erinnerungen.
+- Abmelden (Konto-Menü oder Einstellungen) entfernt die geplanten Erinnerungen und meldet die Abfrage im Hintergrund ab (`sitzung.vorAbmelden`).
 
 ## Farbe
 

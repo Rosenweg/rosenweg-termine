@@ -55,7 +55,8 @@ void main() {
 
   testWidgets('Handy: kommende Termine nach Monat, vergangene nur auf Wunsch', (t) async {
     final (a, _) = await zeigen(t);
-    expect(find.byType(NavigationBar), findsOneWidget);
+    expect(find.byType(NavigationBar), findsNothing, reason: 'ein Bereich; Einstellungen im Konto-Menue');
+    expect(find.byTooltip('Konto'), findsOneWidget);
     expect(find.text('Ausschusssitzung STWEG 3'), findsOneWidget);
     expect(find.text('Grillabend im Hof'), findsNothing);
     expect(a.anfragen.any((r) => r.pfad == '/api/termine'), isTrue);
@@ -175,7 +176,9 @@ void main() {
     await t.tap(find.byTooltip('Zurück'));
     await t.pumpAndSettle();
     // alle aus
-    await t.tap(find.text('Erinnerungen').last);
+    await einstellungenOeffnen(t);
+    await zeile(t, find.text('Erinnerung vor Terminen'));
+    await t.tap(find.text('Erinnerung vor Terminen'));
     await t.pumpAndSettle();
     await t.tap(find.text('Keine Erinnerung'));
     await t.pumpAndSettle();
@@ -186,17 +189,20 @@ void main() {
   testWidgets('Geteiltes Telefon: Erinnerungen wie sonst (Basis ab 0.9.1)', (t) async {
     await zeigen(t, geteilt: true);
     expect(Benachrichtigung.attrappe!.where((x) => x.wann != null), isNotEmpty);
-    await t.tap(find.text('Erinnerungen').last);
-    await t.pumpAndSettle();
+    await einstellungenOeffnen(t);
+    await zeile(t, find.text('Alle in Kalender übernehmen'));
     expect(find.textContaining('Auf geteilten Telefonen erinnert die App nicht'), findsNothing);
     expect(find.text('Erinnerung vor Terminen'), findsOneWidget);
     expect(find.text('Alle in Kalender übernehmen'), findsOneWidget);
   });
 
-  testWidgets('Desktop (Station): Leiste links', (t) async {
+  testWidgets('Desktop (Station): Kopf mit Konto-Menue', (t) async {
     await zeigen(t, groesse: const Size(1280, 800));
-    expect(find.byType(NavigationRail), findsOneWidget);
+    // ein Bereich: keine Leiste; Einstellungen im Konto-Menue oben rechts
+    expect(find.byType(RosenwegKopf), findsOneWidget);
     expect(find.byType(NavigationBar), findsNothing);
+    await einstellungenOeffnen(t);
+    expect(find.byType(RosenwegEinstellungenSeite), findsOneWidget);
   });
 
   testWidgets('Fehler beim Laden: Nochmals', (t) async {
@@ -287,4 +293,20 @@ void main() {
     expect(File('assets/logo/${appAngaben.ordner}-512.png').existsSync(), isTrue);
     expect(File('assets/logo/${appAngaben.ordner}-klein.png').existsSync(), isTrue);
   });
+}
+
+/// Konto-Menue → „Einstellungen“ (Seite der Basis mit den Abschnitten der App).
+Future<void> einstellungenOeffnen(WidgetTester t) async {
+  await t.tap(find.byTooltip('Konto'));
+  await t.pumpAndSettle();
+  await t.tap(find.byKey(const Key('konto-einstellungen')));
+  await t.pumpAndSettle();
+}
+
+/// Auf der Einstellungsseite bis zur Zeile scrollen (die Abschnitte der App
+/// stehen unter dem Rosenweg-Teil).
+Future<void> zeile(WidgetTester t, Finder f) async {
+  final liste = find.descendant(of: find.byType(RosenwegEinstellungenSeite), matching: find.byType(Scrollable));
+  await t.scrollUntilVisible(f, 200, scrollable: liste.first);
+  await t.pumpAndSettle();
 }
