@@ -17,11 +17,20 @@ void hintergrund() => HintergrundAbfrage.ausfuehren(appAngaben, termineAbfrage);
 /// auf geteilten Telefonen ueber Rosenweg Geraet) und der Updater
 /// (aus auf Rosenweg-Stationen und mit Rosenweg Geraet). Erst danach kommt
 /// [Haupt]; sie meldet die Abfrage im Hintergrund beim System an.
+///
+/// [neueDaten]: Meldung bei offener App (Push).
 void main() => rosenwegStarten(
       appAngaben,
       (sitzung) => Haupt(
         sitzung: sitzung,
-        hintergrund: attrappe ? null : () => HintergrundAbfrage.anmelden(appAngaben, hintergrund),
+        // Vorfuehrung: nichts beim System anmelden
+        hintergrund: vorfuehrungLaeuft ? null : () => HintergrundAbfrage.anmelden(appAngaben, hintergrund),
       ),
-      sitzung: attrappe ? RosenwegSitzung(appAngaben, transport: Attrappe()) : null,
+      // Meldungen ueber FCM, sonst eigene Verbindung (rosenweg_basis docs/push.md):
+      // jede Meldung stoesst die Abfrage sofort an (neue Termine, Erinnerungen);
+      // bei offener App laedt die Liste neu.
+      push: RosenwegPush(beiNachricht: (_) => neueDaten.value++),
+      // Play-Build: „Vorführung ansehen“ mit der Attrappe (erfundene Termine,
+      // kein Server); RW_ATTRAPPE=1 startet gleich die Vorfuehrung.
+      vorfuehrung: RosenwegVorfuehrung(transport: Attrappe.new, text: 'Beispiel-Termine mit erfundenen Gemeinschaften'),
     );

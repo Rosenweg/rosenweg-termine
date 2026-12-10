@@ -27,8 +27,11 @@ enum Vorlauf {
 /// [AppSpeicher]): die Abfrage im Hintergrund laeuft in einem eigenen Isolate
 /// und muss jedes Mal den aktuellen Stand lesen.
 class TermineEinstellungen {
-  TermineEinstellungen({this.vorlauf = Vorlauf.stunde, this.neueMelden = true, Set<String>? ohneErinnerung, this.stwegs})
+  TermineEinstellungen({this.vorlauf = Vorlauf.stunde, this.neueMelden = true, Set<String>? ohneErinnerung, this.stwegs, this.nurImSpeicher = false})
       : ohneErinnerung = ohneErinnerung ?? {};
+
+  /// Vorfuehrung: nie in die Datei schreiben (die echten Einstellungen bleiben).
+  final bool nurImSpeicher;
 
   Vorlauf vorlauf;
 
@@ -81,6 +84,7 @@ class TermineEinstellungen {
       };
 
   Future<void> speichern() async {
+    if (nurImSpeicher) return;
     if (attrappe != null) {
       attrappe = _json;
       return;

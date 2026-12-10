@@ -4,6 +4,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:rosenweg_basis/rosenweg_basis.dart';
 
+import '../app.dart';
 import '../daten.dart';
 import '../erinnerung.dart';
 import 'erinnerungen.dart';
@@ -19,7 +20,8 @@ import 'termine.dart';
 ///  * Einstellungen (Konto-Menue der Basis): Erinnerungen – wie lange
 ///    vorher, neue Termine melden, alle auf einmal in den Kalender
 ///
-/// Ohne Push: beim Oeffnen, bei der Rueckkehr und alle 15 Minuten laedt die
+/// Push (FCM, sonst eigene Verbindung): jede Meldung stoesst die Abfrage an,
+/// bei offener App laedt sie neu ([neueDaten]). Sonst: beim Oeffnen, bei der Rueckkehr und alle 15 Minuten laedt die
 /// App neu und plant die Erinnerungen; Android/iOS zusaetzlich im
 /// Hintergrund (nie auf geteilten Telefonen; nach einem Personenwechsel
 /// baut RosenwegRahmen die App neu auf).
@@ -38,7 +40,12 @@ class Haupt extends StatefulWidget {
 }
 
 class _HauptState extends State<Haupt> {
-  late final daten = TermineDaten(widget.sitzung, einstellungen: widget.einstellungen);
+  // Vorfuehrung: Einstellungen nur im Speicher, keine
+  // Erinnerungen im System, nichts beim System an- oder abmelden
+  late final daten = TermineDaten(
+    widget.sitzung,
+    einstellungen: widget.einstellungen ?? (vorfuehrungLaeuft ? TermineEinstellungen(nurImSpeicher: true) : null),
+  );
   StreamSubscription<String>? _abo;
   void Function()? _abmeldenAbmelden;
 
@@ -47,10 +54,14 @@ class _HauptState extends State<Haupt> {
     super.initState();
     // Abmelden (Konto-Menue oder Einstellungen): geplante Erinnerungen weg,
     // Abfrage im Hintergrund abmelden
-    _abmeldenAbmelden = widget.sitzung.vorAbmelden(() async {
-      await Erinnerungen.alleEntfernen();
-      await HintergrundAbfrage.abmelden(widget.sitzung.app);
-    });
+    if (!vorfuehrungLaeuft) {
+      _abmeldenAbmelden = widget.sitzung.vorAbmelden(() async {
+        await Erinnerungen.alleEntfernen();
+        await HintergrundAbfrage.abmelden(widget.sitzung.app);
+      });
+    }
+    // Meldung (Push) bei offener App: neu laden
+    neueDaten.addListener(_neueDaten);
     // Laden macht BeimOeffnen (beim Start, bei der Rueckkehr, alle 15 Minuten)
     WidgetsBinding.instance.addPostFrameCallback((_) => _benachrichtigungen());
   }
@@ -63,7 +74,7 @@ class _HauptState extends State<Haupt> {
       if (z != null) _ziel(z);
       await widget.hintergrund?.call();
       final e = await daten.einstellungen();
-      if (e.vorlauf.dauer != null || e.neueMelden) await Benachrichtigung.erlaubnisFragen();
+      if (!vorfuehrungLaeuft && (e.vorlauf.dauer != null || e.neueMelden)) await Benachrichtigung.erlaubnisFragen();
     } catch (e) {
       Protokoll.schreiben('Benachrichtigungen', e);
     }
@@ -76,17 +87,22 @@ class _HauptState extends State<Haupt> {
     Navigator.of(context).push(MaterialPageRoute(builder: (_) => TerminSeite(daten: daten, schluessel: schluessel)));
   }
 
+  void _neueDaten() {
+    if (mounted && !vorfuehrungLaeuft) daten.laden();
+  }
+
   Future<void> _nachfragen() async {
     await daten.laden();
     // Am Computer gibt es keine Abfrage des Systems: neue Termine melden,
     // solange die App laeuft (Android/iOS macht das der Hintergrund)
-    if (!HintergrundAbfrage.vomSystem && !widget.sitzung.geteiltesTelefon) {
+    if (!HintergrundAbfrage.vomSystem && !widget.sitzung.geteiltesTelefon && !vorfuehrungLaeuft) {
       await HintergrundAbfrage.einmal(widget.sitzung.app, termineAbfrage, sitzung: widget.sitzung);
     }
   }
 
   @override
   void dispose() {
+    neueDaten.removeListener(_neueDaten);
     _abmeldenAbmelden?.call();
     _abo?.cancel();
     daten.dispose();
