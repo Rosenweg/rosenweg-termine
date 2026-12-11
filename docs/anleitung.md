@@ -35,7 +35,7 @@ Einen Termin antippen:
   das – wer diesen Kalender abonniert hat, muss nichts übernehmen.
 - **Erinnern** schaltet die Erinnerung für diesen einen Termin aus oder ein.
 
-**Erinnerungen** – wie lange vorher die App erinnert (Standard 1 Stunde,
+**Einstellungen** (Konto-Menü oben rechts) – unter „Rosenweg Termine“: wie lange vorher die App erinnert (Standard 1 Stunde,
 ganztägige Termine um 8 Uhr), ob sie neue Termine meldet, und „Alle in Kalender
 übernehmen“ für alle kommenden Termine auf einmal. Nochmals übernehmen
 aktualisiert die Termine, statt sie zu verdoppeln.

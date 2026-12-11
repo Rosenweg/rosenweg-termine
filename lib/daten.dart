@@ -2,6 +2,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:rosenweg_basis/rosenweg_basis.dart';
 
+import 'app.dart';
 import 'erinnerung.dart';
 import 'termin.dart';
 
@@ -57,7 +58,8 @@ class TermineDaten extends ChangeNotifier {
   Future<void> erinnerungenAbgleichen() async {
     final s = stand;
     final e = _einstellungen;
-    if (s == null || e == null) return;
+    // Vorfuehrung: keine Erinnerungen im System (erfundene Termine)
+    if (s == null || e == null || vorfuehrungLaeuft) return;
     try {
       await Erinnerungen.abgleichen(sitzung, erinnerungenFuer(s.termine, e));
     } catch (f) {
