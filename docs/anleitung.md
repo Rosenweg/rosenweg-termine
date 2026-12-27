@@ -1,6 +1,6 @@
 # Rosenweg Termine – Anleitung
 
-Termine und Versammlungen deiner STWEG: ansehen, in den Kalender übernehmen, erinnern lassen.
+Termine und Versammlungen Ihrer STWEG: ansehen, in den Kalender übernehmen, erinnern lassen.
 
 ## Installieren
 
@@ -19,15 +19,15 @@ Telefon an – in der App gibt es dann kein „Abmelden“.
 
 Zwei Bereiche, auf dem Handy unten, am Computer links:
 
-**Termine** – Versammlungen, Sitzungen, Reinigungen und weitere Termine deiner
+**Termine** – Versammlungen, Sitzungen, Reinigungen und weitere Termine Ihrer
 STWEG, dazu die gemeinsamen Termine der Kooperation, angekündigte Wartungen und
-festgelegte Terminumfragen. Die nächsten stehen oben, nach Monaten. Gehörst du zu
-mehreren STWEGs (oder zur MEG), blendest du sie oben ein und aus; „Vergangene“
+festgelegte Terminumfragen. Die nächsten stehen oben, nach Monaten. Gehören Sie zu
+mehreren STWEGs (oder zur MEG), blenden Sie sie oben ein und aus; „Vergangene“
 zeigt die letzten sieben Tage. Ziehen nach unten lädt neu.
 
 Einen Termin antippen:
 
-- **In Kalender übernehmen** öffnet den Termin in deiner Kalender-App
+- **In Kalender übernehmen** öffnet den Termin in Ihrer Kalender-App
   (Rosenweg Kalender, Apple Kalender, Outlook, Thunderbird …). Dort „Hinzufügen“
   wählen. Auf dem iPhone kommt das Teilen-Menü.
 - **Teilen (.ics)** schickt den Termin als Kalenderdatei weiter, z. B. per Mail.
@@ -53,7 +53,7 @@ Rechteverwaltung. Wartungen, Kooperations-Termine und Terminumfragen pflegt man
 dort, wo sie herkommen (Handwerker, Google-Kalender der Kooperation,
 Terminumfragen).
 
-Die Farbe der App zeigt, was du darfst: rot zum Ansehen, blau für Ausschuss und
+Die Farbe der App zeigt, was Sie dürfen: rot zum Ansehen, blau für Ausschuss und
 Verwaltung, grün für Technik und Präsident.
 
 ## Aktualisieren

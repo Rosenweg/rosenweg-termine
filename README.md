@@ -1,6 +1,6 @@
 <p align="center"><img src="assets/logo/rosenweg-termine-512.png" width="96" alt="Logo"></p>
 <h1 align="center">Rosenweg Termine</h1>
-<p align="center">Termine und Versammlungen deiner STWEG: ansehen, in den Kalender übernehmen, erinnern lassen.</p>
+<p align="center">Termine und Versammlungen Ihrer STWEG: ansehen, in den Kalender übernehmen, erinnern lassen.</p>
 <p align="center"><a href="docs/anleitung.md">Anleitung</a> · <a href="https://www.rosenweg4303.ch/apps">Herunterladen</a></p>
 
 Angelegt mit `werkzeug/neue-app.sh` aus der App-Vorlage von

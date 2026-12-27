@@ -6,7 +6,7 @@
   "paket": "ch.rosenweg4303.termine",
   "logo": "/img/apps/rosenweg-termine.png?v=20261128",
   "reihenfolge": 80,
-  "text": "Versammlungen, Sitzungen, Wartungen und weitere Termine deiner STWEG an einem Ort: in den eigenen Kalender übernehmen und rechtzeitig erinnern lassen.",
+  "text": "Versammlungen, Sitzungen, Wartungen und weitere Termine Ihrer STWEG an einem Ort: in den eigenen Kalender übernehmen und rechtzeitig erinnern lassen.",
   "fuer": "Für alle Bewohner und Eigentümer (Termine ihrer STWEG). Eintragen und ändern: Ausschuss und Verwaltung für ihre STWEG, Technik und Präsident.",
   "technik": false
 }

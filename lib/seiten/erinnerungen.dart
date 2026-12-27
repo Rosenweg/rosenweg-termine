@@ -58,7 +58,7 @@ class ErinnerungenAbschnitt extends StatelessWidget {
         bauen: (context, e) => EinstellungsAbschnitt(
           titel: 'Erinnerungen',
           symbol: Icons.notifications_outlined,
-          erklaerung: 'Gilt für alle Termine; einzelne schaltest du beim Termin aus. Ganztägige: um 8 Uhr.',
+          erklaerung: 'Gilt für alle Termine; einzelne schalten Sie beim Termin aus. Ganztägige: um 8 Uhr.',
           zeilen: [
             EinstellungsAuswahl<Vorlauf>(
               titel: 'Erinnerung vor Terminen',
@@ -97,7 +97,7 @@ class KalenderAbschnitt extends StatelessWidget {
             symbol: Icons.calendar_month_outlined,
             erklaerung: kommend.isEmpty
                 ? 'Zurzeit keine.'
-                : '${kommend.length} Termine als eine Kalenderdatei – dein Kalender übernimmt sie auf einmal. '
+                : '${kommend.length} Termine als eine Kalenderdatei – Ihr Kalender übernimmt sie auf einmal. '
                     'Nochmals übernehmen aktualisiert sie, statt sie zu verdoppeln.',
             zeilen: [
               Padding(

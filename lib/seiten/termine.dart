@@ -57,7 +57,7 @@ class TermineSeite extends StatelessWidget {
                       hasScrollBody: false,
                       child: _Leer(
                         symbol: Icons.apartment_outlined,
-                        text: 'Dein Konto gehört zu keiner STWEG. Termine sehen Bewohner, Eigentümer, '
+                        text: 'Ihr Konto gehört zu keiner STWEG. Termine sehen Bewohner, Eigentümer, '
                             'Ausschuss und Verwaltung ihrer STWEG.',
                       ),
                     )
