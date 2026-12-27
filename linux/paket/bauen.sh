@@ -196,7 +196,7 @@ Section: utils
 Priority: optional
 Homepage: https://github.com/Rosenweg/rosenweg-termine
 Description: Rosenweg Termine
- Termine und Versammlungen deiner STWEG: ansehen, in den Kalender übernehmen, erinnern lassen.
+ Termine und Versammlungen Ihrer STWEG: ansehen, in den Kalender übernehmen, erinnern lassen.
  Mit dem Rosenweg-Konto anmelden (an den Stationen still mit der
  Domänenanmeldung). Auf den Stationen aktualisiert os-stationen das Paket,
  auf anderen Debian-Rechnern die App selbst (Quelle: /apps).
