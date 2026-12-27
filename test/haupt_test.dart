@@ -267,6 +267,12 @@ void main() {
     final neu = Benachrichtigung.attrappe!.where((x) => x.wann == null).single;
     expect(neu.titel, 'Termin: Neue Sitzung');
     expect(neu.ziel, startsWith('termin/stweg-'));
+    // geloescht: verschwindet, die uebrigen Erinnerungen bleiben
+    final id = neu.ziel!.split('-').last;
+    await a.senden('DELETE', '/api/stweg/3/events/$id');
+    await termineAbfrage(k);
+    expect(Benachrichtigung.attrappe!.where((x) => x.wann == null), isEmpty);
+    expect(Benachrichtigung.attrappe!.where((x) => x.wann != null), isNotEmpty);
   });
 
   testWidgets('Farbe nach Freischaltung: rot Bewohner, blau mit Schreibrecht, grün Technik', (t) async {

@@ -139,6 +139,10 @@ List<Erinnerung> erinnerungenFuer(Iterable<Termin> termine, TermineEinstellungen
 /// (seit dem letzten Mal, beim ersten Mal still). Im Hintergrund
 /// (Android WorkManager, iOS) und am Computer alle 15 Minuten, solange die
 /// App laeuft. Auch auf geteilten Telefonen (Basis ab 0.9.1).
+///
+/// Was nicht mehr gilt, verschwindet still aus den Benachrichtigungen
+/// ([AktiveMeldungen]; Entscheid Stefan 27.12.2026). Termin vorbei oder
+/// geloescht = „Termin: …“ weg.
 Future<void> termineAbfrage(HintergrundKontext k) async {
   final e = await TermineEinstellungen.laden();
   final stand = await TermineApi(k.sitzung.api).laden(stwegs: e.stwegs);
@@ -148,11 +152,13 @@ Future<void> termineAbfrage(HintergrundKontext k) async {
   final neu = await Neuigkeiten(k.speicher, 'termine').vergleichen({
     for (final t in kommend) t.schluessel: '${t.beginn.toIso8601String()}|${t.titel}',
   });
+  final meldungen = k.meldungen('neue-termine');
+  await meldungen.abgleichen([for (final t in kommend) 'neu-${t.schluessel}']);
   if (!e.neueMelden) return;
   for (final t in kommend) {
     if (!neu.contains(t.schluessel)) continue;
-    await Benachrichtigung.zeigen(
-      id: Benachrichtigung.idFuer('neu-${t.schluessel}'),
+    await meldungen.zeigen(
+      schluessel: 'neu-${t.schluessel}',
       titel: 'Termin: ${t.titel}',
       text: [t.wannText, ?t.ort].join(' · '),
       ziel: 'termin/${t.schluessel}',
