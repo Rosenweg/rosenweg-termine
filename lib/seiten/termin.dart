@@ -147,8 +147,8 @@ class _Kalender extends StatelessWidget {
       kind: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         if (nc != null) ...[
           Hinweis('Dieser Termin steht schon im Nextcloud-Kalender „${nc.kalender}“. '
-              'Hast du ihn in Rosenweg Kalender (oder einem anderen Kalender) abonniert, '
-              'ist er dort bereits – übernimm ihn dann nicht noch einmal.'),
+              'Haben Sie ihn in Rosenweg Kalender (oder einem anderen Kalender) abonniert, '
+              'ist er dort bereits – übernehmen Sie ihn dann nicht noch einmal.'),
           if (nc.kalenderUrl != null)
             Align(
               alignment: Alignment.centerLeft,

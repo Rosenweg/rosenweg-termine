@@ -2,7 +2,7 @@
 Type=Application
 Version=1.0
 Name=Rosenweg Termine
-Comment=Termine und Versammlungen deiner STWEG: ansehen, in den Kalender übernehmen, erinnern lassen.
+Comment=Termine und Versammlungen Ihrer STWEG: ansehen, in den Kalender übernehmen, erinnern lassen.
 Exec=rosenweg-termine
 # Name im Symbol-Thema (hicolor), kein Pfad.
 Icon=rosenweg-termine

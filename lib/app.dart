@@ -12,7 +12,7 @@ const appAngaben = RosenwegApp(
   kennung: 'ch.rosenweg4303.termine',
   name: 'Rosenweg Termine',
   ordner: 'rosenweg-termine',
-  beschreibung: 'Termine und Versammlungen deiner STWEG: ansehen, in den Kalender übernehmen, erinnern lassen.',
+  beschreibung: 'Termine und Versammlungen Ihrer STWEG: ansehen, in den Kalender übernehmen, erinnern lassen.',
   quelle: 'https://github.com/Rosenweg/rosenweg-termine',
   logo: AssetImage('assets/logo/rosenweg-termine-512.png'),
   // Farbe des Anmeldeschirms wie der Logo-Grund (assets/logo/erzeugen.sh GRUPPE);
